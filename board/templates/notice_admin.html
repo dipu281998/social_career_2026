@@ -1,0 +1,6 @@
+{% extends 'manage.html' %}
+{% block content %}
+<div class="intro row"><h2>Admit Cards &amp; Results</h2><a class="btn btn-white" href="{% url 'new-notice' %}">+ Add notice</a></div>
+<p class="notice">Publish official links for admit cards, results and answer keys. Only published notices appear on the <a href="{% url 'notices' %}">public page</a>.</p>
+{% include 'notice_list.html' %}
+{% endblock %}

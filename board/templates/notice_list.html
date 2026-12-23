@@ -1,0 +1,34 @@
+<form class="noticeFilters" method="get">
+  <label>Search<input type="search" name="q" maxlength="150" value="{{ q }}" placeholder="Exam, organisation or reference"></label>
+  <label>Notice type<select name="kind"><option value="">All types</option>
+    {% for key,name in kinds %}<option value="{{ key }}" {% if kind == key %}selected{% endif %}>{{ name }}</option>{% endfor %}
+  </select></label>
+  <label>Sector<select name="sector"><option value="">All sectors</option>
+    {% for key,name in sectors %}<option value="{{ key }}" {% if sector == key %}selected{% endif %}>{{ name }}</option>{% endfor %}
+  </select></label>
+  <button class="btn btn-primary">Search</button>
+</form>
+<div class="row noticeCount">
+  <h2>{% if q or kind or sector %}Matching notices{% else %}{% if managing %}Latest notices{% else %}{{ words.notices.section }}{% endif %}{% endif %} <span>({{ notices.paginator.count }})</span></h2>
+  {% if q or kind or sector %}<a href="{{ request.path }}">Clear filters</a>{% endif %}
+</div>
+<div class="noticeList">
+{% for n in notices %}
+<article class="noticeRow">
+  <div class="noticeText">
+    <div class="noticeTags"><span class="label-{{ n.kind }}">{{ n.get_kind_display }}</span>{{ n.get_sector_display }}{% if managing %}<strong>{{ n.published|yesno:"Published,Draft" }}</strong>{% endif %}</div>
+    <h3>{% if n.published %}<a href="{% url 'notice' n.pk %}">{{ n.title }}</a>{% else %}{{ n.title }}{% endif %}</h3>
+    <p>{{ n.organisation }}{% if n.reference %} · {{ n.reference }}{% endif %}</p>
+    <time datetime="{{ n.released|date:'Y-m-d' }}">Released {{ n.released|date:"j M Y" }}</time>
+  </div>
+  {% if managing %}
+  <div class="align"><a href="{% url 'edit-notice' n.pk %}">Edit</a>
+    <form action="{% url 'delete-notice' n.pk %}" method="post">{% csrf_token %}<button class="danger" data-confirm="Delete this notice permanently?">Delete</button></form>
+  </div>
+  {% else %}<a class="btn btn-outline" href="{% url 'notice' n.pk %}">View {{ n.get_kind_display }} →</a>{% endif %}
+</article>
+{% empty %}
+<div class="sheet">{% if q or kind or sector %}No matches. Try another keyword or clear the filters.{% else %}{% if managing %}No recruitment notices yet.{% else %}{{ words.notices.empty }}{% endif %}{% endif %}</div>
+{% endfor %}
+</div>
+{% include 'page.html' with result=notices %}

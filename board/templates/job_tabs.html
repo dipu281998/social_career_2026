@@ -1,0 +1,4 @@
+<div class="jobTabs" role="navigation" aria-label="Jobs sections">
+  <a href="{% url 'jobs' %}" {% if not updates %}aria-current="page"{% endif %}>{% include 'icon.html' with k=3 %} {{ words.navigation.openings }}</a>
+  <a href="{% url 'notices' %}" {% if updates %}aria-current="page"{% endif %}>{% include 'icon.html' with k=5 %} {{ words.navigation.notices }}</a>
+</div>

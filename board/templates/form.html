@@ -1,0 +1,18 @@
+{% extends 'base.html' %}{% block title %}{{ title }}{% endblock %}
+{% block main %}<section class="panel">
+{% if user.can_post %}<a href="/dashboard/">← Dashboard</a>{% endif %}
+<h1>{{ title }}</h1>{% if signup and request.resolver_match.url_name == 'signup' and request.resolver_match.kwargs.recruiter %}<p>{{ words.recruit.registration }}</p>{% endif %}
+{% if notice %}<p><a href="{% url 'manage-notices' %}">← Manage notices</a></p><p>Publish public recruitment information only. Saving a published notice as a draft removes it from public pages.</p>{% endif %}
+{% if signup %}<div class="align"><a href="/register/">Job seeker</a><a href="/register/recruiter/">Recruiter / Agency</a></div>{% endif %}
+{% if profile %}<p>{{ user.email }}</p>{% endif %}
+{% if posting %}<p>Required fields are marked *. {% if not user.is_superuser %}All postings and edits need approval. The current approved version stays public during review unless closed or expired.{% endif %}</p>{% endif %}
+<form method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.non_field_errors }}
+{% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+{% if job %}<input type="hidden" name="stamp" value="{{ job.updated.isoformat }}">{% endif %}
+{% for field in form %}
+{% if field.name == "cover" %}<img id="editorPreview" {% if item.cover %}src="{% url 'cover' item.pk %}"{% else %}hidden{% endif %} alt="Cover preview">{% endif %}
+<div class="field">{% if field.use_fieldset %}<fieldset><legend>{{ field.label }}{% if field.field.required %} *{% endif %}</legend>{{ field }}</fieldset>{% else %}<label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} *{% endif %}</label>{{ field }}{% endif %}
+{{ field.errors }}{% if field.help_text %}<div class="help">{{ field.help_text }}</div>{% endif %}</div>{% endfor %}
+<div class="align"><button class="btn btn-primary" name="action" value="publish">{{ button|default:'Save Changes' }}</button>
+{% if posting or article or notice %}<button name="action" value="draft">Save draft</button>{% endif %}</div></form>
+{% if signin %}<a href="/register/">Create a free account</a>{% elif signup %}<a href="/login/">Already registered? Log in</a>{% elif profile %}<div class="align">{% if not user.can_post %}<a href="/saved/">Saved Jobs</a>{% endif %}<a href="/password/">Change Password</a>{% include 'logout.html' %}</div>{% endif %}</section>{% endblock %}

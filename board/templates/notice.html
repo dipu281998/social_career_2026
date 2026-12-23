@@ -1,0 +1,17 @@
+{% extends 'base.html' %}{% block title %}{{ item.title }} · {{ item.get_kind_display }}{% endblock %}
+{% block main %}
+<article class="panel noticeDetails">
+  <a href="{% url 'notices' %}">← All recruitment notices</a>
+  <div class="noticeTags"><span class="label-{{ item.kind }}">{{ item.get_kind_display }}</span>{{ item.get_sector_display }}</div>
+  <h1>{{ item.title }}</h1>
+  <strong>{{ item.organisation }}</strong>
+  <p>Released {{ item.released|date:"j F Y" }}{% if item.reference %} · Ref. {{ item.reference }}{% endif %}</p>
+  {% if item.instructions %}<h3>Instructions</h3>{{ item.instructions|linebreaks }}{% endif %}
+  <div class="apply">
+    <p>Continue to <strong>{{ host }}</strong> for the official {{ item.get_kind_display|lower }}. Enter candidate details only on the official portal.</p>
+    <div class="actions"><a class="btn btn-primary" href="{{ item.official_url }}" target="_blank" rel="noopener noreferrer">{{ item.action_label }} ↗</a>
+    <button class="btn btn-outline" data-copy="">Copy Link</button></div>
+  </div>
+  {% if item.job.public %}<a href="{% url 'vacancy' item.job_id %}">View related vacancy →</a>{% endif %}
+</article>
+{% endblock %}

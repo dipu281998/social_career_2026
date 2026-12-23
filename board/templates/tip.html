@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}{{ article.title }}{% endblock %}
+{% block main %}<section id="vacancy"><div class="story"><a href="/career-tips/">← All Career Tips</a>
+<article><div class="row"><small>{{ article.category }}</small><button class="btn btn-outline" data-copy="">Copy Link</button></div>
+<h1>{{ article.title }}</h1>{% if article.cover %}<img class="storyCover" src="{% url 'cover' article.pk %}" alt="{{ article.alt }}">{% endif %}<p>{{ article.summary }}</p>{{ article.body|linebreaks }}</article>
+{% if related %}<h3>Related Career Tips</h3><div class="related">{% for t in related %}<a href="{% url 'story' t.pk %}">{{ t.title }} →</a>{% endfor %}</div>{% endif %}</div></section>{% endblock %}

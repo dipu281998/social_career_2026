@@ -1,0 +1,41 @@
+{% extends "manage.html" %}
+{% block content %}
+<div class="cms">
+  <div class="intro"><h2>{{ heading }}</h2><p>Save a draft, check the preview and then publish when ready.</p></div>
+  <div class="cms-actions"><a href="{% url 'cms-pages' %}">← All pages</a>
+    {% if entry.live %}<a href="{% url 'info' entry.slug %}">View live page</a>{% endif %}</div>
+  <div class="cms-note">Confirm facts and legal wording before publishing. Contact details come from <a href="{% url 'settings' %}">Website Settings</a>.</div>
+  <form method="post" class="sheet">
+    {% csrf_token %}<input type="hidden" name="version" value="{{ entry.version }}">{{ form.non_field_errors }}
+    <div class="cms-field">{{ form.title.label_tag }}{{ form.title }}{{ form.title.errors }}</div>
+    <div class="cms-field">{{ form.body.label_tag }}
+      <div class="cms-actions editor-tools" hidden>
+        <button type="button" data-tool="heading">Heading</button><button type="button" data-tool="paragraph">Paragraph</button>
+        <button type="button" data-tool="list">• Bullet list</button><button type="button" data-tool="link">Insert link ↗</button>
+      </div>
+      {{ form.body }}{{ form.body.errors }}<span class="cms-help" id="id_body_helptext">{{ form.body.help_text }}</span>
+    </div>
+    <div class="cms-actions">
+      <button class="btn btn-primary" name="action" value="draft">Save draft</button>
+      <button class="btn btn-outline" name="action" value="preview">Save &amp; preview</button>
+    </div>
+    <div class="cms-publish">
+      <label class="cms-check"><input type="checkbox" name="reviewed" value="yes">I have reviewed and approved this page for publication.</label>
+      <button class="btn btn-primary" name="action" value="publish">Publish page</button>
+    </div>
+  </form>
+  {% if entry.live %}<form method="post">{% csrf_token %}<input type="hidden" name="version" value="{{ entry.version }}"><button class="danger" name="action" value="unpublish" data-confirm="Remove this page from public view?">Unpublish page</button></form>{% endif %}
+  <section class="sheet"><h3>Revision history</h3>
+    {% for rev in history %}
+    <div class="record"><b>{{ rev.action }}</b> · {{ rev.created|date:"j M Y, H:i" }}
+      <p>#{{ rev.pk }} · {{ rev.author.email|default:"System" }}{% if rev.pk == entry.live_id %} · Live{% endif %}</p>
+      <form method="post" class="cms-actions">{% csrf_token %}
+        <input type="hidden" name="version" value="{{ entry.version }}"><input type="hidden" name="revision" value="{{ rev.pk }}">
+        <a href="{% url 'revision' entry.slug rev.pk %}">Preview</a>
+        <button class="btn btn-outline" name="action" value="restore" data-confirm="Copy this version to a new private draft?">Restore as draft</button>
+      </form>
+    </div>{% endfor %}
+    {% include 'page.html' with result=history %}
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "manage.html" %}
+{% block content %}<div class="cms">
+<div class="intro"><h2>Change history</h2><p>Website management activity · India time</p></div>
+<div class="sheet">
+{% for event in events %}<div class="record"><b>{{ event.section }}</b> · {{ event.event }}
+<p>{{ event.created|date:"j M Y, H:i" }} · {{ event.actor.email|default:"Former administrator" }}</p></div>
+{% empty %}Website changes will appear here.{% endfor %}
+{% include 'page.html' with result=events %}
+</div></div>{% endblock %}

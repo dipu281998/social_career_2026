@@ -1,0 +1,71 @@
+# Social Career V2. Only these source paths and numbered migrations belong here.
+# Add new source paths here and to the other ignore file if needed.
+# Keep credentials, uploads, .env, backups and local settings outside source.
+# Never put secrets into approved source files.
+**
+
+# App root
+!manage.py
+!requirements.txt
+
+# board
+!board/__init__.py
+!board/admin.py
+!board/apps.py
+!board/forms.py
+!board/models.py
+!board/notices.py
+!board/test_notices.py
+!board/tests.py
+!board/views.py
+
+# board/migrations
+!board/migrations/[0-9][0-9][0-9][0-9]_*.py
+!board/migrations/__init__.py
+
+# board/static
+!board/static/site.css
+!board/static/site.js
+
+# board/templates
+!board/templates/articles.html
+!board/templates/base.html
+!board/templates/desk.html
+!board/templates/form.html
+!board/templates/icon.html
+!board/templates/job.html
+!board/templates/job_tabs.html
+!board/templates/lines.html
+!board/templates/logout.html
+!board/templates/manage.html
+!board/templates/notice.html
+!board/templates/notice_admin.html
+!board/templates/notice_list.html
+!board/templates/notices.html
+!board/templates/options.html
+!board/templates/page.html
+!board/templates/people.html
+!board/templates/public.html
+!board/templates/recruit.html
+!board/templates/review.html
+!board/templates/save.html
+!board/templates/tip.html
+
+# config
+!config/__init__.py
+!config/asgi.py
+!config/settings.py
+!config/urls.py
+!config/wsgi.py
+
+# Website management
+!board/cms.py
+!board/cms_forms.py
+!board/cms_public.py
+!board/test_cms.py
+!board/templates/cms.html
+!board/templates/cms_log.html
+!board/templates/cms_page.html
+!board/templates/cms_pages.html
+!board/templates/contacts.html
+!board/templates/information.html

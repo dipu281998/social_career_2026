@@ -1,0 +1,1 @@
+{% if user.is_authenticated %}<form action="{% url 'bookmark' job.pk %}" method="post">{% csrf_token %}<input type="hidden" name="back" value="{{ request.get_full_path }}"><button {% if marked %}name="remove" value="1">♥ Saved{% else %}>♡ Save{% endif %}</button></form>{% else %}<a href="/login/?next={{ request.get_full_path|urlencode }}">♡ Save</a>{% endif %}

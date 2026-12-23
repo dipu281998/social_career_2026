@@ -1,0 +1,6 @@
+<div class="line">{% include 'icon.html' with k=1 %}{{ d.location }}</div>
+<div class="line">{% include 'icon.html' with k=2 %}{{ d.education.all|join:", "|default:"Not Mentioned" }}</div>
+<div class="line">{% include 'icon.html' with k=3 %}{{ d.experience|default:"Not Mentioned" }}</div>
+<div class="line">{% include 'icon.html' with k=4 %}{{ d.salary|default:"Not Mentioned" }}</div>
+<div class="line">{% include 'icon.html' with k=5 %}Last Date — {% if d.deadline %}{{ d.deadline|date:"j F Y" }}{% else %}{{ d.availability }}{% endif %}</div>
+<div class="tags">{% if d.job_type %}<small>{{ d.job_type }}</small>{% endif %}{% for v in d.industries.all %}<small>{{ v }}</small>{% endfor %}</div>

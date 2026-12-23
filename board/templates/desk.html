@@ -1,0 +1,20 @@
+{% extends 'manage.html' %}{% block content %}
+<div class="intro row"><div><h2>{% if member %}{{ member.full_name }}{% elif user.is_superuser %}Job Management{% else %}Recruiter Dashboard{% endif %}</h2><p>{{ user.organisation }}</p></div><a class="btn btn-white" href="/dashboard/new/">+ Post a Job</a></div>
+{% if member %}<div class="sheet"><h3>{{ member.organisation }}</h3><p>{{ member.designation }} · {{ member.email }} · {{ member.mobile }} · {{ member.website }}</p><p>Joined {{ member.date_joined|date }} · Last login {{ member.last_login|default:"Never" }}</p><form method="post" action="{% url 'member_update' member.pk %}">{% csrf_token %}{{ notes.as_p }}<div class="align"><button>Save notes</button><button name="toggle" value="1" data-confirm="Change this account's access?">{% if member.is_active %}Suspend{% else %}Reactivate{% endif %} account</button></div></form></div>{% endif %}
+{% if not member or member.recruiter %}
+<div class="metrics">{% for name,count in panels %}<a class="metric" href="?status={{ name }}"><b>{{ count }}</b>{{ name }}</a>{% endfor %}</div>
+<div class="sheet"><div class="align">{% for s in filters %}<a href="?status={{ s }}" {% if s == state %}class="btn btn-primary"{% endif %}>{{ s }}</a>{% endfor %}</div>
+{% for j in rows %}<div class="record"><div class="row"><b>{{ j.latest.title }}</b><small>{{ j.status }}</small></div>
+<p>{{ j.latest.organisation }} · {{ j.latest.location }}</p>
+{% if user.is_superuser %}{% if j.owner.is_superuser %}<p>Posted by admin</p>{% else %}<a href="{% url 'member' j.owner.pk %}">{{ j.owner.full_name }} · Manage recruiter</a>{% endif %}{% endif %}
+{% if j.reason %}<p class="reason">Reason for rejection · {{ j.reason }}</p>{% endif %}
+{% if j.public and j.proposal_id %}<p>The previous approved version is live.</p>{% endif %}
+<div class="actions">
+{% if j.status == 'Pending' and user.is_superuser %}<a class="btn btn-primary" href="{% url 'review' j.pk %}">Review</a>{% endif %}
+<a href="{% url 'edit' j.pk %}">Edit</a>{% if j.public %}<a href="{% url 'vacancy' j.pk %}">View live job</a>{% endif %}
+<form class="align" action="{% url 'action' j.pk %}" method="post">{% csrf_token %}<input type="hidden" name="stamp" value="{{ j.updated.isoformat }}">
+{% if user.is_superuser and j.public %}<button name="action" value="feature">{% if j.featured %}Unfeature{% else %}Feature{% endif %}</button>{% endif %}
+{% if not j.closed %}<button name="action" value="close" data-confirm="Close this job and cancel review?">Close</button>{% endif %}
+{% if user.is_superuser %}<button name="action" value="delete" class="danger" data-confirm="Remove this job from all listings?">Delete</button>{% endif %}</form></div>
+</div>{% empty %}<p>No jobs in this section.</p>{% endfor %}</div>{% endif %}
+{% endblock %}

@@ -1,0 +1,17 @@
+<div><div class="recruiter">{% if site.recruit_image %}<img class="recruit-photo" src="{% url 'cms-image' site.recruit_image %}" alt="">{% endif %}
+    <h2>{{ words.recruit.heading }}</h2>
+    <p>{{ words.recruit.intro }}</p>
+    <div class="rf-grid">
+      <div class="rfi"><div class="rfi-icon">👥</div><div><h4>{{ words.recruit.title1 }}</h4><p>{{ words.recruit.text1 }}</p></div></div>
+      <div class="rfi"><div class="rfi-icon">📋</div><div><h4>{{ words.recruit.title2 }}</h4><p>{{ words.recruit.text2 }}</p></div></div>
+      <div class="rfi"><div class="rfi-icon">🎯</div><div><h4>{{ words.recruit.title3 }}</h4><p>{{ words.recruit.text3 }}</p></div></div>
+    </div>
+    <a class="btn btn-white btn-lg" href="{% if user.can_post %}/dashboard/new/{% else %}/register/recruiter/{% endif %}">{{ words.recruit.action }}</a>
+  </div>  <div class="section" style="background:#fff;">
+    <div class="sec-head" style="justify-content:center;text-align:center;flex-direction:column;gap:.3rem;"><h2>{{ words.recruit.steps }}</h2></div>
+    <div class="how3">
+      <div class="hw"><div class="hwnum">1</div><h3>{{ words.recruit.title4 }}</h3><p>{{ words.recruit.text4 }}</p></div>
+      <div class="hw"><div class="hwnum">2</div><h3>{{ words.recruit.title5 }}</h3><p>{{ words.recruit.text5 }}</p></div>
+      <div class="hw"><div class="hwnum">3</div><h3>{{ words.recruit.title6 }}</h3><p>{{ words.recruit.text6 }}</p></div>
+    </div>
+  </div></div>

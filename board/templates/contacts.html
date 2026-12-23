@@ -1,0 +1,7 @@
+<div class="sc-contacts">
+  {% if contacts.email %}<a href="mailto:{{ contacts.email }}">{{ contacts.email }}</a>{% endif %}
+  {% if contacts.phone %}<a href="tel:{{ contacts.phone }}">{{ contacts.phone }}</a>{% endif %}
+  {% if contacts.whatsapp_number %}<a href="https://wa.me/{{ contacts.digits }}" target="_blank" rel="noopener noreferrer">WhatsApp · {{ contacts.whatsapp_number }}</a>{% endif %}
+  {% if contacts.address %}<address>{{ contacts.address|linebreaksbr }}</address>{% endif %}
+  {% if contacts.hours %}<span>{{ contacts.hours }}</span>{% endif %}
+</div>

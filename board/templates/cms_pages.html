@@ -1,0 +1,18 @@
+{% extends "manage.html" %}
+{% block content %}
+<div class="cms">
+  <div class="intro"><h2>Legal &amp; Information Pages</h2><p>Only published pages appear under Resources. A new draft leaves your current page online.</p></div>
+  <div class="cms-note">Have your policies reviewed for your business and applicable Indian law. Confirm the operator, privacy contact, data practices and grievance process before publishing.</div>
+  {% for label,page in entries %}
+  <div class="sheet">
+    <div class="row"><h3>{{ label }}</h3><span class="cms-badge">{% if page.live %}Published{% if page.draft_id != page.live_id %} · Draft changes{% endif %}{% else %}Private draft{% endif %}</span></div>
+    <p>Last edited {{ page.draft.created|date:"j M Y, H:i" }}</p>
+    <div class="cms-actions">
+      <a class="btn btn-primary" href="{% url 'page-editor' page.slug %}">Edit page</a>
+      {% if page.draft %}<a href="{% url 'revision' page.slug page.draft.pk %}">Preview</a>{% endif %}
+      {% if page.live %}<a href="{% url 'info' page.slug %}">View published page</a>{% endif %}
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

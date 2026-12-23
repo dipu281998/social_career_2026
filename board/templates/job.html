@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}{{ d.title }} · {{ d.organisation }}{% endblock %}
+{% block main %}
+<section id="vacancy"><a href="/jobs/">← Browse Jobs</a>
+<div class="jobHeading"><h1>{{ d.title }}</h1><p>{{ d.organisation }}</p></div><div class="jobBody"><article>
+{% for label,value in d.sections %}<h3>{{ label }}</h3><p>{{ value }}</p>{% endfor %}
+{% if notices %}<h3>Recruitment notices</h3>{% for n in notices %}<p><a href="{% url 'notice' n.pk %}">{{ n.get_kind_display }} · {{ n.title }} →</a></p>{% endfor %}{% endif %}
+<div class="apply"><h3>How to Apply</h3>
+{% if d.instructions %}<p>{{ d.instructions }}</p>{% endif %}
+{% if d.documents %}<b>Required documents</b><p>{{ d.documents }}</p>{% endif %}
+{% if d.walk_in %}<b>Walk-in interview</b><p>{{ d.walk_in }}</p>{% endif %}
+{% if d.postal_address %}<b>Postal address</b><p>{{ d.postal_address }}</p>{% endif %}
+{% if d.whatsapp %}<p>WhatsApp · {{ d.whatsapp }}</p>{% endif %}
+{% if d.application_email %}<p>{{ d.application_email }} <button data-copy="{{ d.application_email }}">Copy email</button></p>
+{% if d.subject %}<p>Subject · {{ d.subject }} <button data-copy="{{ d.subject }}">Copy subject</button></p>{% endif %}
+<a class="btn btn-primary" href="mailto:{{ d.application_email|urlencode }}{% if d.subject %}?subject={{ d.subject|urlencode }}{% endif %}">Apply via Email</a>{% endif %}
+<div class="actions">{% if d.apply_link %}<a target="_blank" rel="noopener noreferrer" class="btn btn-primary" href="{{ d.apply_link }}">Apply Online ↗</a>{% endif %}
+{% if d.notification %}<a target="_blank" rel="noopener noreferrer" class="btn btn-outline" href="{{ d.notification }}">Official Notification ↗</a>{% endif %}</div>
+{% if d.official_website %}<a target="_blank" rel="noopener noreferrer" href="{{ d.official_website }}">Official Website ↗</a>{% endif %}</div></article>
+<aside><h3>Job Overview</h3>{% include 'lines.html' %}{% if d.work_mode %}<p>{{ d.work_mode }}</p>{% endif %}<p>Posted {{ job.published|date:"j F Y" }}</p><div class="actions">{% include 'save.html' with marked=saved %}<button class="btn btn-outline" data-copy="">Copy Link</button></div></aside></div>
+{% if related %}<h3>Similar Jobs</h3><div class="related">{% for other in related %}<a href="{% url 'vacancy' other.pk %}">{{ other.live.title }} →<p>{{ other.live.location }}</p></a>{% endfor %}</div>{% endif %}</section>
+{% endblock %}

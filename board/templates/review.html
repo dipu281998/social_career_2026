@@ -1,0 +1,3 @@
+{% extends 'manage.html' %}{% block content %}<div class="intro"><h2>Review submission</h2><p>{{ job.owner.email }}</p></div>
+<div class="sheet">{% for name,old,new in rows %}<h4>{{ name }}</h4>{% if old and old != new %}<del>{{ old }}</del>{% endif %}<p style="white-space:pre-wrap;margin-bottom:14px">{{ new|default:"Removed" }}</p>{% endfor %}
+<form method="post">{% csrf_token %}<input type="hidden" name="revision" value="{{ job.proposal_id }}"><label>Reason if rejecting<textarea name="reason" rows="2"></textarea></label><div class="row"><button name="action" value="reject">Reject</button><button class="btn btn-primary" name="action" value="approve">Approve &amp; publish</button></div></form></div>{% endblock %}

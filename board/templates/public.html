@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block header %}
+{% if area != 'saved' %}<header class="hero-gradient">
+{% if area == 'home' %}
+  {% if site.banner %}<img class="hero-photo" src="{% url 'cms-image' site.banner %}" alt="">{% endif %}
+  {% if site.second_banner %}<img class="hero-photo" src="{% url 'cms-image' site.second_banner %}" alt="" {% if site.banner %}hidden{% endif %}>{% endif %}
+  <h1>{{ words.home.heading|linebreaksbr }}</h1>
+  {% if words.home.subtitle or site.tagline %}<p>{% firstof words.home.subtitle site.tagline %}</p>{% endif %}
+  {% if words.home.welcome %}<p class="sc-welcome">{{ words.home.welcome }}</p>{% endif %}
+  {% if site.banner and site.second_banner %}<button class="switch-photo" type="button" hidden>Change banner</button>{% endif %}
+{% elif area == 'tips' %}<h1>{{ words.tips.heading }}</h1>{% if words.tips.intro %}<p>{{ words.tips.intro }}</p>{% endif %}
+{% else %}<h1>{{ words.jobs.heading }}</h1>{% if words.jobs.intro %}<p>{{ words.jobs.intro }}</p>{% endif %}{% endif %}
+<form class="search-hero" method="get"><input aria-label="Search" type="search" name="q" value="{{ q }}" placeholder="{% if area == 'home' %}{{ words.home.search }}{% elif area == 'tips' %}{{ words.tips.search }}{% else %}{{ words.jobs.search }}{% endif %}"><button class="btn btn-primary">{{ words.navigation.search }}</button></form>
+{% if area == 'home' %}<div class="hero-stats"><a href="/jobs/"><strong>{{ job_count }}</strong>Active Job{{ job_count|pluralize }}</a><a href="/career-tips/"><strong>{{ tip_count }}</strong>Career Tip{{ tip_count|pluralize }}</a></div>{% endif %}</header>{% endif %}
+{% endblock %}
+{% block main %}
+{% if area == 'jobs' %}{% include 'job_tabs.html' %}{% endif %}
+{% if area != 'tips' %}
+<section id="listing" class="{% if filters %}filtered{% elif area == 'home' and not q %}featured{% endif %}">
+{% if filters %}<details id="filters" open><summary>Filters</summary><form method="get"><input type="hidden" name="q" value="{{ q }}">
+{% for key,name,choices,ids in filters %}<details open><summary>{{ name }}</summary><div class="options">{% for opt in choices %}<label><input name="{{ key }}" type="checkbox" value="{{ opt.pk }}" {% if opt.pk in ids %}checked{% endif %}>{{ opt }}</label>{% endfor %}</div></details>{% endfor %}
+<button class="btn btn-primary">Apply Filters</button><a class="btn btn-ghost" href="/jobs/">Clear All</a></form></details>{% endif %}
+<div><div class="row"><h2>{% if area == 'saved' %}Saved Jobs{% elif q %}Matching Jobs{% elif area == 'home' %}{{ words.home.featured }}{% else %}{{ words.jobs.section }}{% endif %}</h2>{% if area == 'home' %}<a href="/jobs/?q={{ q|urlencode }}">{{ words.home.view_jobs }} →</a>{% endif %}</div>
+{% if area == 'jobs' and words.jobs.description %}<p class="sc-intro">{{ words.jobs.description }}</p>{% endif %}<div id="grid">{% for job in jobs %}<article><h3>{{ job.live.title }}</h3><p>{{ job.live.organisation }}</p>{% include 'lines.html' with d=job.live %}<div class="row"><a href="{% url 'vacancy' job.pk %}">{{ words.navigation.detail }} →</a>{% if job.pk in saved %}{% include 'save.html' with marked=True %}{% else %}{% include 'save.html' %}{% endif %}</div></article>{% empty %}<p>{% if area == 'saved' %}Use Save on a vacancy to bookmark it here.{% elif q or filters %}No matching jobs.{% else %}{{ words.jobs.empty }}{% endif %}</p>{% endfor %}</div>
+{% if area == 'jobs' or area == 'saved' %}{% include 'page.html' with result=jobs %}{% endif %}</div></section>{% endif %}
+{% if area == 'home' or area == 'tips' %}<div class="row"><h2>{% if area == 'home' %}{{ words.home.tips_heading }}{% else %}{{ words.tips.section }}{% endif %}</h2>{% if area == 'home' %}<a href="/career-tips/?q={{ q|urlencode }}">{{ words.home.more_tips }} →</a>{% endif %}</div>
+<div id="tipCards">{% for t in tips %}<article><a class="art {% if t.cover %}photo{% endif %}" href="{% url 'story' t.pk %}">{% if t.cover %}<img src="{% url 'cover' t.pk %}" alt="{{ t.alt }}">{% endif %}<span>{{ t.category }}</span></a><h3>{{ t.title }}</h3><p>{{ t.summary }}</p><a href="{% url 'story' t.pk %}">{{ words.navigation.read }} →</a></article>{% empty %}<p>{% if q %}No matching articles.{% else %}{{ words.tips.empty }}{% endif %}</p>{% endfor %}</div>{% if area == 'tips' %}{% include 'page.html' with result=tips %}{% endif %}{% endif %}
+{% endblock %}
+{% block after %}{% if area == 'home' and not q %}{% include 'recruit.html' %}{% endif %}{% endblock %}

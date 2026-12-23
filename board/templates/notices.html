@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Admit Cards, Results &amp; Answer Keys{% endblock %}
+{% block header %}
+<header class="hero-gradient noticesHead">
+  <h1>{{ words.notices.heading }}</h1>
+  <p>{{ words.notices.intro }}</p>
+</header>
+{% endblock %}
+{% block main %}
+{% include 'job_tabs.html' with updates=True %}
+{% include 'notice_list.html' %}
+{% endblock %}

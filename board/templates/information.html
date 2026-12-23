@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="sc-info">
+  {% if private %}<div class="cms-note">Private preview · Revision {{ rev.pk }} · <a href="{% url 'page-editor' slug %}">Back to editor</a></div>{% endif %}
+  <h1>{{ rev.title }}</h1>
+  <p class="sc-updated">Last updated {{ rev.created|date:"j F Y" }}</p>
+  {% for kind,lines in blocks %}
+    {% if kind == 'heading' %}<h2>{{ lines.0 }}</h2>
+    {% elif kind == 'list' %}<ul>{% for line in lines %}<li>{{ line }}</li>{% endfor %}</ul>
+    {% else %}<p>{% for line in lines %}{{ line }}{% if not forloop.last %}<br>{% endif %}{% endfor %}</p>{% endif %}
+  {% endfor %}
+  {% if contacts %}<div class="cms-note"><h2>Contact Us</h2>{% include "contacts.html" %}</div>{% endif %}
+</section>
+{% endblock %}
